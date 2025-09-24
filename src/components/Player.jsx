@@ -1,11 +1,19 @@
 import { useState } from "react";
 
-export default function Player({ initialName, symbol, isActive }) {
+export default function Player({
+  initialName,
+  symbol,
+  isActive,
+  onChangeName,
+}) {
   const [isEditting, setIsEditting] = useState(false);
   const [playerName, setPlayerName] = useState(initialName);
 
   function handleClick() {
     setIsEditting((isEditting) => !isEditting); // pass function to toggle latest state value
+    if (isEditting) {
+      onChangeName(symbol, playerName);
+    }
   }
 
   function handleChange(event) {
@@ -30,13 +38,7 @@ export default function Player({ initialName, symbol, isActive }) {
         {editablePlayerName}
         <span className="player-symbol">{symbol}</span>
       </span>
-      <button
-        onClick={() => {
-          setIsEditting(!isEditting);
-        }}
-      >
-        {isEditting ? "Save" : "Edit"}
-      </button>
+      <button onClick={handleClick}>{isEditting ? "Save" : "Edit"}</button>
     </li>
   );
 }
